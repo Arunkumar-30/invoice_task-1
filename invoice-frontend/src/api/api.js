@@ -9,12 +9,8 @@ export const api = axios.create({
     },
 });
 
-// Example endpoints:
-// POST /api/sales/invoice
-// GET  /api/sales/invoices?page=1&limit=10
-// GET  /api/sales/invoice/:id
 export async function submitInvoice(data) {
-    return api.post("/sales/invoice", data);
+    return api.post("/sales/invoices", data);
 }
 
 export async function fetchInvoices(page = 1, limit = 10) {
@@ -22,5 +18,14 @@ export async function fetchInvoices(page = 1, limit = 10) {
 }
 
 export async function fetchInvoiceById(id) {
-    return api.get(`/sales/invoice/${id}`);
+    return api.get(`/sales/invoices/${id}`);
 }
+
+
+export async function fetchCustomers() {
+    return api.get("/customers");
+}
+
+export async function fetchProducts() {
+    return api.get("/products");
+}   

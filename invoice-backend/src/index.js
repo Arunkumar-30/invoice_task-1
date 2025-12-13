@@ -1,10 +1,14 @@
-const express = require("express");
-const cors = require("cors");
-const bodyParser = require("body-parser");
-require("dotenv").config();
+import express from 'express'
+import cors from 'cors'
+import bodyParser from 'body-parser'
+import dotenv from 'dotenv';
+dotenv.config();
 
-const { sequelize } = require("./models");
-const invoiceRoutes = require("./routes/invoice.routes");
+import { sequelize } from './models/index.js';
+import invoiceRoutes from './routes/invoice.routes.js';
+import customerRoutes from './routes/customer.routes.js';
+import productsRoutes from './routes/product.routes.js';
+
 
 const app = express();
 app.use(cors());
@@ -12,6 +16,8 @@ app.use(bodyParser.json());
 
 // Routes
 app.use("/api/sales", invoiceRoutes);
+app.use("/api", customerRoutes);
+app.use("/api", productsRoutes);
 
 const PORT = process.env.PORT || 5000;
 

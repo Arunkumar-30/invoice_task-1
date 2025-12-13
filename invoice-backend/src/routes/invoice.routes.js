@@ -1,10 +1,14 @@
-const express = require("express");
+import express from "express";
+import {
+    createInvoice,
+    getInvoices,
+    getInvoiceById,
+} from "../controllers/invoice.controller.js";
+
 const router = express.Router();
 
-const invoiceController = require("../controllers/invoice.controller");
+router.post("/invoices", createInvoice);
+router.get("/invoices", getInvoices);
+router.get("/invoices/:id", getInvoiceById);
 
-router.post("/invoice", invoiceController.createInvoice);
-router.get("/invoices", invoiceController.getInvoices);
-router.get("/invoice/:id", invoiceController.getInvoiceById);
-
-module.exports = router;
+export default router;

@@ -1,23 +1,37 @@
-const sequelize = require("../config/db");
+import { DataTypes } from "sequelize";
+import sequelize from "../config/db.js";
 
-const CustomerModel = require("./customer.model");
-const ProductModel = require("./product.model");
-const InvoiceModel = require("./invoice.model");
-const InvoiceItemModel = require("./invoiceItem.model");
+import CustomerModel from "./customer.model.js";
+import ProductModel from "./product.model.js";
+import InvoiceModel from "./invoice.model.js";
+import InvoiceItemModel from "./invoiceItem.model.js";
 
-const Customer = CustomerModel(sequelize);
-const Product = ProductModel(sequelize);
-const Invoice = InvoiceModel(sequelize);
-const InvoiceItem = InvoiceItemModel(sequelize);
+// Initialize models
+const Customer = CustomerModel(sequelize, DataTypes);
+const Product = ProductModel(sequelize, DataTypes);
+const Invoice = InvoiceModel(sequelize, DataTypes);
+const InvoiceItem = InvoiceItemModel(sequelize, DataTypes);
 
 // Associations
-Invoice.hasMany(InvoiceItem, { foreignKey: "invoiceId", as: "items" });
-InvoiceItem.belongsTo(Invoice, { foreignKey: "invoiceId" });
+Invoice.hasMany(InvoiceItem, {
+    foreignKey: "invoiceId",
+    as: "items",
+});
+InvoiceItem.belongsTo(Invoice, {
+    foreignKey: "invoiceId",
+});
 
-module.exports = {
+Product.hasMany(InvoiceItem, {
+    foreignKey: "productId",
+});
+InvoiceItem.belongsTo(Product, {
+    foreignKey: "productId",
+});
+
+export {
     sequelize,
     Customer,
     Product,
     Invoice,
-    InvoiceItem
+    InvoiceItem,
 };

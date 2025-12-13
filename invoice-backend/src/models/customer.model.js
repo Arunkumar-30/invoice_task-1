@@ -1,14 +1,28 @@
-const { DataTypes } = require("sequelize");
+import { DataTypes } from "sequelize";
 
-module.exports = (sequelize) => {
+export default (sequelize) => {
     return sequelize.define(
         "Customer",
         {
-            id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-            name: { type: DataTypes.STRING, allowNull: false },
-            address: { type: DataTypes.TEXT },
-            mobile: { type: DataTypes.STRING }
+            id: {
+                type: DataTypes.INTEGER,
+                primaryKey: true,
+                autoIncrement: true
+            },
+            name: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
+            address: {
+                type: DataTypes.TEXT
+            },
+            mobile: {
+                type: DataTypes.STRING
+            }
         },
-        { tableName: "customers", timestamps: false }
+        {
+            tableName: "customers",
+            timestamps: false
+        }
     );
 };
